@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine?</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: red;
+      font-family: Helvetica, Arial, sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      padding: 20px;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .photo {
+      width: 240px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    .buttons {
+      position: relative;
+      height: 200px;
+    }
+
+    button {
+      font-family: Helvetica, Arial, sans-serif;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    #yesBtn {
+      padding: 15px 40px;
+      font-size: 1.2rem;
+      background-color: white;
+      color: red;
+    }
+
+    #yesBtn:hover {
+      background-color: red;
+      color: white;
+      border: 2px solid white;
+    }
+
+    #noBtn {
+      position: absolute;
+      padding: 6px 14px;
+      font-size: 0.7rem;
+      background-color: white;
+      color: red;
+      top: 80px;
+      left: 140px;
+    }
+
+    #noBtn:hover {
+      background-color: red;
+      color: white;
+      border: 1px solid white;
+    }
+
+    .backBtn {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      padding: 6px 16px;
+      font-size: 0.8rem;
+      background-color: #ff6b6b; /* lighter red */
+      color: white;
+      border-radius: 10px;
+      z-index: 3;
+    }
+
+    .backBtn:hover {
+      background-color: white;
+      color: #ff6b6b;
+      border: 2px solid #ff6b6b;
+    }
+
+    #psBtn, #alsoBtn, #lastBtn, #playBtn {
+      margin-top: 12px;
+      padding: 10px 22px;
+      font-size: 0.9rem;
+      background-color: white;
+      color: red;
+    }
+
+    #psBtn:hover, #alsoBtn:hover, #lastBtn:hover, #playBtn:hover {
+      background-color: red;
+      color: white;
+      border: 2px solid white;
+    }
+
+    #playBtn {
+      font-size: 1.3rem;
+      padding: 16px 36px;
+    }
+
+    .heart {
+      position: absolute;
+      width: 40px;
+      animation: float 8s linear infinite;
+      opacity: 0.9;
+      z-index: 1;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0.6); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-120px) scale(1); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating hearts -->
+  <div id="hearts"></div>
+
+  <!-- First page -->
+  <div class="container" id="main">
+    <img src="LucaEli.jpg" alt="Luca and Eli" class="photo" />
+    <h1>Eli, will you be my Valentine?</h1>
+    <div class="buttons">
+      <button id="yesBtn">YES</button>
+      <button id="noBtn">NO</button>
+    </div>
+  </div>
+
+  <!-- Yes page -->
+  <div class="container" id="yesPage" style="display: none;">
+    <img src="CuteEliandME.jpg" alt="Cute Eli and Me" class="photo" />
+    <h1>
+      Why didn’t you say no?<br><br>
+      Is it because you love me so much?<br><br>
+      Because guess what…<br>
+      I love you so much more!<br><br>
+      And I want to give you 5 million kissies and huggies and so much more!! ❤️❤️❤️
+    </h1>
+    <button id="psBtn">P.S.</button>
+    <button class="backBtn" id="backToMain">Back</button>
+  </div>
+
+  <!-- PS page -->
+  <div class="container" id="psPage" style="display: none;">
+    <img src="LucaVday.jpg" alt="Luca Valentine's" class="photo" />
+    <h1>Am I not the best boyfriend ever? ❤️</h1>
+    <p style="font-weight: bold; margin-bottom: 16px;">BTW this took me quite some time, I coded this for you all myself. See, I learn in school, don’t I? ❤️</p>
+    <button id="alsoBtn">Alsoooo</button>
+    <button class="backBtn" id="backToYes">Back</button>
+  </div>
+
+  <!-- Final page -->
+  <div class="container" id="finalPage" style="display: none;">
+    <img src="Prom.jpg" alt="Prom" class="photo" />
+    <h1>
+      I love you soooooooooo much forever and ever! ❤️<br><br>
+      You are my little cutie baby and I love you and I miss you! ❤️<br><br>
+      — Love, Luca
+    </h1>
+    <button id="lastBtn">Last one I promise</button>
+    <button class="backBtn" id="backToPs">Back</button>
+  </div>
+
+  <!-- Music page -->
+  <div class="container" id="musicPage" style="display: none;">
+    <h1>I love you baby! ❤️</h1>
+    <a href="https://youtu.be/C9WJmMQnsik" target="_blank">
+      <button id="playBtn">Play Me</button>
+    </a>
+    <button class="backBtn" id="backToFinal">Back</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const backToMain = document.getElementById('backToMain');
+    const psBtn = document.getElementById('psBtn');
+    const backToYes = document.getElementById('backToYes');
+    const alsoBtn = document.getElementById('alsoBtn');
+    const backToPs = document.getElementById('backToPs');
+    const lastBtn = document.getElementById('lastBtn');
+    const backToFinal = document.getElementById('backToFinal');
+
+    const main = document.getElementById('main');
+    const yesPage = document.getElementById('yesPage');
+    const psPage = document.getElementById('psPage');
+    const finalPage = document.getElementById('finalPage');
+    const musicPage = document.getElementById('musicPage');
+    const heartsContainer = document.getElementById('hearts');
+
+    function moveNoButton() {
+      const container = document.querySelector('.buttons');
+      const maxX = container.clientWidth - noBtn.offsetWidth;
+      const maxY = container.clientHeight - noBtn.offsetHeight;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      noBtn.style.left = randomX + 'px';
+      noBtn.style.top = randomY + 'px';
+    }
+
+    noBtn.addEventListener('mouseenter', moveNoButton);
+    noBtn.addEventListener('click', moveNoButton);
+
+    yesBtn.addEventListener('click', () => {
+      main.style.display = 'none';
+      yesPage.style.display = 'block';
+      psPage.style.display = 'none';
+      finalPage.style.display = 'none';
+      musicPage.style.display = 'none';
+    });
+
+    backToMain.addEventListener('click', () => {
+      yesPage.style.display = 'none';
+      main.style.display = 'block';
+    });
+
+    psBtn.addEventListener('click', () => {
+      yesPage.style.display = 'none';
+      psPage.style.display = 'block';
+    });
+
+    backToYes.addEventListener('click', () => {
+      psPage.style.display = 'none';
+      yesPage.style.display = 'block';
+    });
+
+    alsoBtn.addEventListener('click', () => {
+      psPage.style.display = 'none';
+      finalPage.style.display = 'block';
+    });
+
+    backToPs.addEventListener('click', () => {
+      finalPage.style.display = 'none';
+      psPage.style.display = 'block';
+    });
+
+    lastBtn.addEventListener('click', () => {
+      finalPage.style.display = 'none';
+      musicPage.style.display = 'block';
+    });
+
+    backToFinal.addEventListener('click', () => {
+      musicPage.style.display = 'none';
+      finalPage.style.display = 'block';
+    });
+
+    // Floating hearts always moving
+    function createHeart() {
+      const heart = document.createElement('img');
+      heart.src = 'PinkHeart.png';
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 5 + Math.random() * 5 + 's';
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 10000);
+    }
+
+    setInterval(createHeart, 250);
+  </script>
+</body>
+</html>
